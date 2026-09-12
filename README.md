@@ -1,56 +1,43 @@
-# Welcome to your Expo app 👋
+# Aptekachi
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Expo 57 / React Native asosidagi, Figma/PDF dizaynidan tiklangan mobil UI prototipi.
 
-## Get started
+## Ishga tushirish
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```sh
+npm install
+npm start
+npm run web
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+PowerShell npm.ps1 ni bloklasa `npm.cmd` ishlating.
 
-### Other setup steps
+Oqim: Welcome → Welcome 2 → login/register → profil yoki bosh sahifa.
+Asosiy tablar: Bosh sahifa, Dorilar, Kalendar, Bildirishlar, Profil.
+AI, QR/retsept skaner va dorixonalar home xizmatlaridan ochiladi.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Welcome/register’dagi foydalanuvchi o‘zgarishlari, yangilangan AuthScreen va bildirishnoma toastlari saqlangan.
 
-## Learn more
+## Tekshiruvlar
 
-To learn more about developing your project with Expo, look at the following resources:
+```sh
+npm run typecheck
+node --experimental-strip-types scripts/design-validation.test.mjs
+node node_modules/expo/bin/cli export --platform web --output-dir .expo/restored-web
+node scripts/check-design-export.mjs .expo/restored-web
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Node’ning TypeScript type-stripping imkoniyati kerak. `test:design` scripti orqali ham testlar ishlaydi; u alohida test jarayoni yaratadi.
 
-## Join the community
+## Tuzilma
 
-Join our community of developers creating universal apps.
+- `src/app`: sahifalar va navigatsiya.
+- `src/components/design-system.tsx`: umumiy UI va toast komponentlari.
+- `src/components/product-tabs.tsx`: umumiy web/native menyu.
+- `src/state/app-state.tsx`: namuna ma’lumotlari va seans holati.
+- `src/constants/design.ts`: ranglar va PDF assetlari.
+- `assets/images/design`: PDF’dan olingan asl rasmlar.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Haqiqiy auth, kamera/QR/OCR, AI, GPS, doimiy saqlash va push eslatmalar ulanmagan.
+
+[Dizayn auditi](DESIGN_AUDIT.md) · [Tiklash hisoboti](PROJECT_ANALYSIS.md).

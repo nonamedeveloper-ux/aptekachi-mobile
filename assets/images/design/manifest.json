@@ -1,0 +1,115 @@
+{
+  "source": "Empty room1 (1).pdf",
+  "assets": [
+    {
+      "path": "assets/images/design/logo.png",
+      "source": "PDF page 3, raster 0",
+      "sha256": "6addc1282095526b2f917adf9bf2be077fe646a64fb1c94935018bdf832e7218"
+    },
+    {
+      "path": "assets/images/design/wave.png",
+      "source": "PDF page 3, raster 1",
+      "sha256": "b62bd586c627e29785cd3a09e64d8a25b84f7a10e1fa383fc14a0c9ecaf74124"
+    },
+    {
+      "path": "assets/images/design/welcome-person.png",
+      "source": "PDF page 3, raster 2",
+      "sha256": "b6c4978cfde60581ca41f271d5dbb9f551a2bfd8e4d75f20dd27eeb642f662b1"
+    },
+    {
+      "path": "assets/images/design/welcome-check.png",
+      "source": "PDF page 3, raster 3",
+      "sha256": "d588ca889e74c6b8ce1a358bb6450bd826922eeb1243c0ca95a6600b31a0a967"
+    },
+    {
+      "path": "assets/images/design/avatar.png",
+      "source": "PDF page 3, raster 20",
+      "sha256": "354cd438338c0ac4acf28ee5b47ebc0af5a2ea4cda14eb93189a644ae233ad67"
+    },
+    {
+      "path": "assets/images/design/scan-background.png",
+      "source": "PDF page 3, raster 21",
+      "sha256": "dfb7cd5cf810017486bf9e03b68c7ed3643abc153863905bbdc4b2a52fec5342"
+    },
+    {
+      "path": "assets/images/design/scan-hero.png",
+      "source": "PDF page 3, raster 22",
+      "sha256": "cb0a9a4a0122b0286bdd14b5b51586df633c9b28014908576936850325842c32"
+    },
+    {
+      "path": "assets/images/design/pill-red.png",
+      "source": "PDF page 3, raster 28",
+      "sha256": "75e5c85f1450bb2cdc25bb46c4c2d42931e3dc1451463901b5e04f34cb910ee5"
+    },
+    {
+      "path": "assets/images/design/pill-green.png",
+      "source": "PDF page 3, raster 30",
+      "sha256": "67d10d1c1449d0145a4e99e58cdcce6df388c80e8e768000478e7567d5e6c67b"
+    },
+    {
+      "path": "assets/images/design/qr-sample.png",
+      "source": "PDF page 3, raster 34",
+      "sha256": "127dfc12ab6a891807d76675632258aa6a24b4e7137823ea5a2550b317fe80f0"
+    },
+    {
+      "path": "assets/images/design/prescription-sample.png",
+      "source": "PDF page 3, raster 35",
+      "sha256": "f56529aa316513018c9375555ec5d841c4cec47e0698f720e1f75c246834fbdc"
+    },
+    {
+      "path": "assets/images/design/medicine-hero.png",
+      "source": "PDF page 3, raster 38",
+      "sha256": "3d9dfb67c9a30ab0ce1074deb566a1fcbbe89665152d28a4bd7b26ef67213da4"
+    },
+    {
+      "path": "assets/images/design/pill-blue.png",
+      "source": "PDF page 3, raster 49",
+      "sha256": "1c744eff1086b84d7fe7fc1e17f1b037c4dec6ce399bef87a4f3bfad786d41d1"
+    },
+    {
+      "path": "assets/images/design/pill-yellow.png",
+      "source": "PDF page 3, raster 51",
+      "sha256": "55175e909a46bd5f8cd1ce9faba621e29c95fe058535a220ee44a980a7d8dd49"
+    },
+    {
+      "path": "assets/images/design/pharmacy-map.png",
+      "source": "PDF page 3, raster 59",
+      "sha256": "9b90d50fd792de70a9e9b6c741e1fe6a9b7663ff01fb48056e15259b60f9afe5"
+    },
+    {
+      "path": "assets/images/design/family-self.png",
+      "source": "PDF page 3, raster 63",
+      "sha256": "26d1ebf801fa92002ad6a4363feb7411fc7ecc88ea21746e966ebcc8163cae1d"
+    },
+    {
+      "path": "assets/images/design/family-mother.png",
+      "source": "PDF page 3, raster 64",
+      "sha256": "44c19753978356b9e75000a3bb78f4975cb2ac8b5d7ad8a009204426da443d1f"
+    },
+    {
+      "path": "assets/images/design/family-son.png",
+      "source": "PDF page 3, raster 65",
+      "sha256": "596e682a905adf8a8952d72936a6293ecc3d161c27cdfb215ab73798692a64c9"
+    },
+    {
+      "path": "assets/images/design/notice-blue.png",
+      "source": "PDF page 3, raster 75",
+      "sha256": "c81eaea46c41734eb5b94df0ab228208067f91398965aa7d6db737f3bbb9e266"
+    },
+    {
+      "path": "assets/images/design/notice-green.png",
+      "source": "PDF page 3, raster 77",
+      "sha256": "643845d29f08c68f25b6eb526e6d0bcb6fa5b82df93aa8e4f40d452507a249cb"
+    },
+    {
+      "path": "assets/images/design/notice-yellow.png",
+      "source": "PDF page 3, raster 79",
+      "sha256": "b387803e227b2de24926f626a1efcc829ba959be2d00dbdd31347c72b200b571"
+    },
+    {
+      "path": "assets/images/design/notice-red.png",
+      "source": "PDF page 3, raster 81",
+      "sha256": "182b6a7b9efb1eeee6f484ea969057b9378e13be9f1608c3193c5fc31f85d8dd"
+    }
+  ]
+}
