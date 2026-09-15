@@ -18,7 +18,7 @@ export const artwork = {
   person: require('../../assets/images/design/welcome-person.png'),
   check: require('../../assets/images/design/welcome-check.png'),
   avatar: require('../../assets/images/design/avatar.png'),
-  scan: require('../../assets/images/design/scan-hero.png'),
+  scan: require('../../assets/images/design/scan.png'), 
   scanBackground: require('../../assets/images/design/scan-background.png'),
   medicine: require('../../assets/images/design/medicine-hero.png'),
   green: require('../../assets/images/design/pill-green.png'),

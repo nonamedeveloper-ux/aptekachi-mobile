@@ -1,7 +1,7 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const root = process.cwd();
 const manifest = JSON.parse(fs.readFileSync('assets/images/design/manifest.json', 'utf8'));

@@ -127,7 +127,11 @@ export function AuthScreen(
         {isRegister && <Text style={authStyles.terms}>Ro‘yxatdan o‘tish orqali foydalanish shartlariga rozilik bildirasiz.</Text>}
       </View>
       {!isRegister && <>
-        <Text style={authStyles.or}>yoki hisobingiz orqali</Text>
+        <View style={authStyles.divider}>
+          <View style={authStyles.dividerLine} />
+          <Text style={authStyles.or}>yoki</Text>
+          <View style={authStyles.dividerLine} />
+        </View>
         <View style={authStyles.socials}>
           {(['Google', 'Apple'] as const).map(provider => <View key={provider} style={authStyles.socialWrap}>
             <Pressable
@@ -216,7 +220,7 @@ const authStyles = {
   },
   subtitle: {
     color: '#8190A7',
-    fontSize: 13,
+    fontSize: 15,
     marginTop: 7,
   },
 
@@ -229,7 +233,7 @@ const authStyles = {
   },
   fieldLabel: {
     color: '#263B5D',
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: '600' as const,
   },
   inputWrap: {
@@ -248,7 +252,7 @@ const authStyles = {
     borderRadius: 12,
     borderWidth: 1,
     color: '#263B5D',
-    fontSize: 13,
+    fontSize: 15,
     minHeight: 46,
     paddingHorizontal: 13,
     paddingVertical: 10,
@@ -256,7 +260,7 @@ const authStyles = {
   inputInline: {
     color: '#263B5D',
     flex: 1,
-    fontSize: 13,
+    fontSize: 15,
     minHeight: 44,
     paddingVertical: 10,
   },
@@ -274,7 +278,7 @@ const authStyles = {
   },
   primaryButtonText: {
     color: '#fff',
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: '700' as const,
   },
   forgotButton: {
@@ -283,13 +287,22 @@ const authStyles = {
   },
   forgot: {
     color: '#347FE7',
-    fontSize: 12,
+    fontSize: 14,
+  },
+  divider: {
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    gap: 12,
+    marginVertical: 10,
+  },
+  dividerLine: {
+    flex: 1,
+    height: 1,
+    backgroundColor: '#DCE6F2',
   },
   or: {
     color: '#9AA7B9',
-    fontSize: 11,
-    marginTop: 10,
-    marginBottom: 10,
+    fontSize: 13,
     textAlign: 'center' as const,
   },
   socials: {
@@ -307,12 +320,12 @@ const authStyles = {
     borderWidth: 1,
     flexDirection: 'row' as const,
     gap: 8,
-    height: 46,
+    minHeight: 48,
     justifyContent: 'center' as const,
   },
   socialText: {
     color: '#263B5D',
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: '600' as const,
   },
   socialIcon: {
@@ -321,21 +334,21 @@ const authStyles = {
   },
   terms: {
     color: '#9AA6B4',
-    fontSize: 11,
-    lineHeight: 16,
+    fontSize: 13,
+    lineHeight: 19,
     textAlign: 'center' as const,
     marginTop: 10,
   },
   notice: {
     color: '#8190A7',
-    fontSize: 10,
+    fontSize: 12,
     marginTop: 8,
     textAlign: 'center' as const,
   },
   legal: {
     color: '#9AA7B9',
-    fontSize: 7,
-    lineHeight: 12,
+    fontSize: 12,
+    lineHeight: 18,
     marginTop: 14,
     textAlign: 'center' as const,
   },
@@ -345,13 +358,13 @@ const authStyles = {
     borderColor: '#AFCDF8',
     borderRadius: 12,
     borderWidth: 1,
-    height: 46,
+    minHeight: 48,
     justifyContent: 'center' as const,
     marginTop: 14,
   },
   demoButtonText: {
     color: '#347FE7',
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: '600' as const,
   },
 };

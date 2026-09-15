@@ -1,15 +1,13 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState, type PropsWithChildren, type ReactNode } from 'react';
 
 import {
     Animated,
     Easing,
-    KeyboardAvoidingView,
-    Platform,
     Pressable,
-    ScrollView,
     StyleSheet,
     Text,
     TextInput,
@@ -52,15 +50,15 @@ export function Screen(
         backgroundColor: c.ink,
       }]}
       edges={['top', 'left', 'right', 'bottom']}>
-      <KeyboardAvoidingView style={ui.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <ScrollView
+      <KeyboardAwareScrollView
+          style={ui.flex}
+          bottomOffset={24}
           keyboardShouldPersistTaps='handled'
           contentContainerStyle={[ui.screen, dark && {
             backgroundColor: c.ink,
           }]}>
           {children}
-        </ScrollView>
-      </KeyboardAvoidingView>
+      </KeyboardAwareScrollView>
     </SafeAreaView>
   );
 }
@@ -541,12 +539,12 @@ const toastStyles = StyleSheet.create({
   },
   title: {
     color: c.ink,
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: '700',
   },
   message: {
     color: c.muted,
-    fontSize: 11,
+    fontSize: 13,
     marginTop: 2,
   },
   close: {
@@ -632,26 +630,26 @@ export const ui = StyleSheet.create({
   },
 
   sectionTitle: {
-    fontSize: 17,
+    fontSize: 18,
     fontWeight: '700',
     color: c.ink,
   },
 
   muted: {
-    fontSize: 12,
-    lineHeight: 19,
+    fontSize: 14,
+    lineHeight: 21,
     color: c.muted,
   },
 
   label: {
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: '500',
     color: c.ink,
-    lineHeight: 21,
+    lineHeight: 24,
   },
 
   link: {
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: '600',
     color: c.primary,
   },
@@ -679,7 +677,7 @@ export const ui = StyleSheet.create({
 
   brandSub: {
     color: c.muted,
-    fontSize: 11,
+    fontSize: 13,
     marginTop: 1,
   },
 
@@ -696,7 +694,7 @@ export const ui = StyleSheet.create({
   },
 
   buttonText: {
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: '700',
     color: '#fff',
   },
@@ -730,7 +728,7 @@ export const ui = StyleSheet.create({
 
   input: {
     flex: 1,
-    fontSize: 14,
+    fontSize: 16,
     color: c.ink,
     paddingVertical: 13,
     minWidth: 0,
@@ -742,8 +740,8 @@ export const ui = StyleSheet.create({
 
   error: {
     color: c.danger,
-    fontSize: 12,
-    lineHeight: 18,
+    fontSize: 14,
+    lineHeight: 20,
   },
 
   iconButton: {
@@ -798,7 +796,7 @@ export const ui = StyleSheet.create({
   },
 
   segmentText: {
-    fontSize: 12,
+    fontSize: 14,
     color: '#606E80',
     fontWeight: '600',
     textAlign: 'center',
@@ -834,9 +832,9 @@ export const ui = StyleSheet.create({
   },
 
   demo: {
-    fontSize: 10,
+    fontSize: 12,
     color: c.muted,
     textAlign: 'center',
-    lineHeight: 16,
+    lineHeight: 18,
   },
 });

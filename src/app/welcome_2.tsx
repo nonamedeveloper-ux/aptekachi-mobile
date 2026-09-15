@@ -2,18 +2,18 @@ import { artwork, palette } from '@/constants/design';
 import { Image } from 'expo-image';
 
 import { useRouter } from 'expo-router';
-import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function WelcomeTwo() {
     const router = useRouter();
-    const { width, height } = useWindowDimensions();
-    const scale = Math.min(width / 354, height / 732);
+    const { width } = useWindowDimensions();
+    const scale = Math.min(width / 354, 1.1);
     const visualWidth = Math.min(width - 48, 354 * scale);
 
     return (
         <SafeAreaView style={styles.safe} edges={['top', 'left', 'right', 'bottom']}>
-            <View style={styles.content}>
+            <ScrollView contentContainerStyle={styles.content}>
                 <View style={[styles.visual, {
                     height: 330 * scale,
                     marginTop: 14 * scale,
@@ -53,10 +53,9 @@ export default function WelcomeTwo() {
                     <View style={[styles.reminderCard, {
                         bottom: -1 * scale,
                         borderRadius: 20 * scale,
-                        // left: 20 * scale,
-                        paddingHorizontal: 17 * scale,
-                        paddingVertical: 13 * scale,
-                        width: 190 * scale,
+                        paddingHorizontal: 20,
+                        paddingVertical: 17,
+                        width: Math.min(280, visualWidth - 16),
                     }]}>
                         <View style={[styles.checkBadge, {
                             top: -10 * scale,
@@ -81,7 +80,7 @@ export default function WelcomeTwo() {
                     </Text>
                 </View>
 
-                <View style={[styles.actions, { marginTop: 100 * scale }]}>
+                <View style={styles.actions}>
                     <Pressable
                         accessibilityRole='button'
                         accessibilityLabel='Boshlash'
@@ -97,7 +96,7 @@ export default function WelcomeTwo() {
                         <Text style={styles.login}>Hisobingiz bormi? <Text style={styles.loginStrong}>Kirish</Text></Text>
                     </Pressable>
                 </View>
-            </View>
+            </ScrollView>
         </SafeAreaView>
     );
 }
@@ -108,7 +107,11 @@ const styles = StyleSheet.create({
         backgroundColor: '#F7F9FC',
     },
     content: {
-        flex: 1,
+        flexGrow: 1,
+        width: '100%',
+        maxWidth: 480,
+        alignSelf: 'center',
+        paddingBottom: 24,
         alignItems: 'center',
         paddingHorizontal: 24,
     },
@@ -185,18 +188,21 @@ const styles = StyleSheet.create({
     },
     cardLabel: {
         color: '#71829D',
-        fontSize: 7,
+        fontSize: 11,
+        lineHeight: 16,
         fontWeight: '700',
         marginBottom: 9,
     },
     cardText: {
         color: '#263B5D',
-        fontSize: 9,
+        fontSize: 15,
+        lineHeight: 21,
         fontWeight: '600',
     },
     cardTime: {
         color: '#8A9AB1',
-        fontSize: 8,
+        fontSize: 13,
+        lineHeight: 19,
         marginTop: 8,
     },
     copy: {
@@ -205,7 +211,7 @@ const styles = StyleSheet.create({
     },
     welcome: {
         color: palette.primary,
-        fontSize: 25,
+        fontSize: 30,
         fontWeight: '700',
         lineHeight: 31,
     },
@@ -219,8 +225,8 @@ const styles = StyleSheet.create({
     },
     description: {
         color: '#8190A7',
-        fontSize: 12,
-        lineHeight: 18,
+        fontSize: 14,
+        lineHeight: 21,
         marginTop: 10,
         textAlign: 'center',
     },
@@ -233,7 +239,8 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         backgroundColor: palette.primary,
         borderRadius: 15,
-        height: 55,
+        minHeight: 55,
+        paddingVertical: 14,
         justifyContent: 'center',
         width: '100%',
     },
@@ -242,12 +249,12 @@ const styles = StyleSheet.create({
     },
     startButtonText: {
         color: '#fff',
-        fontSize: 14,
+        fontSize: 16,
         fontWeight: '700',
     },
     login: {
         color: palette.primary,
-        fontSize: 12,
+        fontSize: 14,
         marginTop: 14,
     },
     loginStrong: {

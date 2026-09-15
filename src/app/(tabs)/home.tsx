@@ -1,11 +1,11 @@
-import { Image } from 'expo-image';
-import { useRouter } from 'expo-router';
-import { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
 import { Button, Card, DemoNote, Empty, Icon, IconButton, Row, Screen, Search, Section, ui, type IconName } from '@/components/design-system';
 import { MedicineCard } from '@/components/medicine-card';
 import { artwork, palette as c } from '@/constants/design';
 import { useAppState } from '@/state/app-state';
+import { Image } from 'expo-image';
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
+import { Pressable, Text, View } from 'react-native';
 
 export default function Home() {
   const router = useRouter();
@@ -91,7 +91,7 @@ export default function Home() {
             backgroundColor: c.primary,
             padding: 18,
             overflow: 'hidden',
-            minHeight: 174,
+            gap: 20,
           }}>
           <Image
             source={artwork.scanBackground}
@@ -103,31 +103,35 @@ export default function Home() {
               bottom: 0,
             }}
             contentFit='cover' />
-          <Image
-            source={artwork.scan}
-            style={{
-              position: 'absolute',
-              right: 0,
-              top: 10,
-              width: 138,
-              height: 146,
-            }}
-            contentFit='contain' />
           <View
             style={{
-              width: '62%',
-              gap: 10,
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 20,
             }}>
-            <Text
-              style={[ui.sectionTitle, {
-                color: '#fff',
-              }]}>Retsept yoki chekni skanerlang</Text>
-            <Text
-              style={[ui.muted, {
-                color: '#EDF5FF',
-              }]}>QR va OCR orqali dorilarni tez qo‘shing.</Text>
-            <Button title='Skanerlash' icon='camera-outline' onPress={() => router.push('/scanner')} />
+            <View
+              style={{
+                flex: 1,
+                gap: 10,
+              }}>
+              <Text
+                style={[ui.sectionTitle, {
+                  color: '#fff',
+                }]}>Retsept yoki chekni skanerlang</Text>
+              <Text
+                style={[ui.muted, {
+                  color: '#EDF5FF',
+                }]}>QR va OCR orqali dorilarni tez qo‘shing.</Text>
+            </View>
+            <Image
+              source={artwork.scan}
+              style={{
+                width: 110,
+                height: 118,
+              }}
+              contentFit='contain' />
           </View>
+          <Button title='Skanerlash' icon='camera-outline' onPress={() => router.push('/scanner')} />
         </Card>
         <Section title='Xizmatlar' />
         <View

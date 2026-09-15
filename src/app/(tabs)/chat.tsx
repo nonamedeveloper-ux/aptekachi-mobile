@@ -33,7 +33,7 @@ export default function Chat() {
 
   return (
     <Screen>
-      <Heading title='Aptekachi AI' subtitle='Sizning salomatlik yordamchingiz' back />
+      <Heading title='Aptekachi AI' subtitle='Sizning salomatlik yordamchingiz' />
       <DemoNote text='Namuna suhbat · AI javoblari xizmati ulanmagan' />
       <View
         style={{
