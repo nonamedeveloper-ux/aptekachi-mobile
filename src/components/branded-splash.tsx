@@ -1,14 +1,15 @@
-﻿import { LinearGradient } from 'expo-linear-gradient';
+import { t } from '@/i18n';
+import { LinearGradient } from 'expo-linear-gradient';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export function BrandedSplash({ onFinish }: { onFinish: () => void }) {
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const opacity = useRef(new Animated.Value(1)).current;
-  const progress = useRef(new Animated.Value(0)).current;
+  const [opacity] = useState(() => new Animated.Value(1));
+  const [progress] = useState(() => new Animated.Value(0));
   const size = Math.min(width * 0.3, height * 0.23, 184);
   const started = useRef(false);
 
@@ -45,16 +46,16 @@ export function BrandedSplash({ onFinish }: { onFinish: () => void }) {
             <View style={[styles.cross, { width: size * 0.51, height: size * 0.19, borderRadius: size * 0.035 }]} />
           </LinearGradient>
         </View>
-        <Text style={[styles.title, { fontSize: Math.min(width * 0.105, 48) }]}>Aptekachi</Text>
-        <Text style={styles.subtitle}>Sog?lig?ingiz doimo yoningizda</Text>
+        <Text style={[styles.title, { fontSize: Math.min(width * 0.105, 48) }]}>{t('Aptekachi')}</Text>
+        <Text style={styles.subtitle}>{t('Sog‘lig‘ingiz doimo yoningizda')}</Text>
       </View>
       <View style={[styles.footer, { bottom: Math.max(insets.bottom + 28, height * 0.075) }]}>
-        <View style={styles.track} accessibilityLabel='Ilova ochilmoqda'>
+        <View style={styles.track} accessibilityLabel={t('Ilova ochilmoqda')}>
           <Animated.View style={[styles.progress, {
             transform: [{ translateX: progress.interpolate({ inputRange: [0, 1], outputRange: [-56, 160] }) }],
           }]} />
         </View>
-        <Text style={styles.tagline}>YAXSHIROQ HAYOT UCHUN</Text>
+        <Text style={styles.tagline}>{t('YAXSHIROQ HAYOT UCHUN')}</Text>
       </View>
     </Animated.View>
   );
@@ -74,4 +75,3 @@ const styles = StyleSheet.create({
   progress: { width: 56, height: 6, borderRadius: 3, backgroundColor: '#C8EDFF' },
   tagline: { color: '#BFDDFF', fontSize: 10, letterSpacing: 2.2, textAlign: 'center' },
 });
-

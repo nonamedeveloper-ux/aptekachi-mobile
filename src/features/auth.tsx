@@ -1,11 +1,15 @@
+import { t } from '@/i18n';
 import { Brand, Icon, Screen, Segments, ui } from '@/components/design-system';
+import { login, register as registerUser } from '@/api/auth';
+import { ConsentCheckboxes, type ConsentValues } from '@/components/consent-checkboxes';
+import { openLegal } from '@/features/legal';
+import { formatUzPhone, normalizeUzPhone, UZ_PHONE_PLACEHOLDER, UZ_PHONE_PREFIX } from '@/features/phone';
 import { useAppState } from '@/state/app-state';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { Image } from 'expo-image';
-import { useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useState } from 'react';
 import { Platform, Pressable, Text, TextInput, View } from 'react-native';
-import { validContact } from './validation';
 
 export function AuthScreen(
   {
@@ -15,9 +19,11 @@ export function AuthScreen(
   },
 ) {
   const router = useRouter();
+  const { expired } = useLocalSearchParams<{ expired?: string }>();
 
   const {
-    setProfile,
+    enterDemo,
+    enterAccount,
   } = useAppState();
 
   const [isRegister, setIsRegister] = useState(register);
@@ -26,11 +32,16 @@ export function AuthScreen(
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [error, setError] = useState('');
-  const [notice, setNotice] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  useEffect(() => {
+  const [submitting, setSubmitting] = useState(false);
+  const [slow, setSlow] = useState(false);
+  // Ikkala rozilik belgisi ham boshida belgilanmagan; tab almashganda ham qiymat saqlanadi
+  const [consents, setConsents] = useState<ConsentValues>({ termsAndPrivacy: false, healthData: false });
+  const [previousRegister, setPreviousRegister] = useState(register);
+  if (previousRegister !== register) {
+    setPreviousRegister(register);
     setIsRegister(register);
-  }, [register]);
+  }
 
   const toggleTab = (toRegister: boolean) => {
     if (toRegister === isRegister) return;
@@ -42,121 +53,146 @@ export function AuthScreen(
     }
   };
 
-  const submit = () => {
+  const submit = async () => {
     if (isRegister && !name.trim()) {
-      setError('Ism va familiyangizni kiriting.');
+      setError(t('Ism va familiyangizni kiriting.'));
       return;
     }
-
-    if (!validContact(contact)) {
-      setError('To‘g‘ri email yoki telefon raqamini kiriting.');
+    const phone = normalizeUzPhone(contact);
+    if (!phone) {
+      setError(t('Telefon raqamini to‘liq kiriting: +998 90 123 45 67.'));
       return;
     }
-
     if (password.length < 8) {
-      setError('Parol kamida 8 belgidan iborat bo‘lsin.');
+      setError(t('Parol kamida 8 belgidan iborat bo‘lsin.'));
       return;
     }
-
     if (isRegister && password !== confirm) {
-      setError('Parollar mos kelmadi.');
+      setError(t('Parollar mos kelmadi.'));
       return;
     }
-
+    if (isRegister && (!consents.termsAndPrivacy || !consents.healthData)) {
+      setError(t('Ro‘yxatdan o‘tish uchun ikkala rozilik belgisini belgilang.'));
+      return;
+    }
+    setSubmitting(true);
     setError('');
-
-    setProfile(p => ({
-      ...p,
-      name: name.trim() || p.name,
-      contact: contact.trim(),
-    }));
-
-    router.replace(isRegister ? '/profile-setup' : {
-      pathname: '/',
-      params: {
-        fromAuth: 'user',
-      },
-    });
+    // Server uxlab qolgan bo'lsa kutish bir daqiqagacha cho'ziladi — ilova qotib qolgandek tuyulmasin.
+    const slowTimer = setTimeout(() => setSlow(true), 5000);
+    try {
+      const user = isRegister
+        ? await registerUser(phone, password, name, { termsAndPrivacy: true, healthData: true })
+        : await login(phone, password);
+      await enterAccount(user);
+      router.replace(isRegister ? '/profile-setup' : { pathname: '/', params: { fromAuth: 'user' } });
+    } catch (error) {
+      setError(error instanceof Error ? error.message : t('Server bilan bog‘lanib bo‘lmadi.'));
+    } finally {
+      clearTimeout(slowTimer);
+      setSlow(false);
+      setSubmitting(false);
+    }
   };
-
   return (
     <Screen>
       <Brand style={authStyles.brand} />
-      <Text style={authStyles.title}>{isRegister ? 'Hisob yarating' : 'Hisobingizga kiring'}</Text>
+      <Text style={authStyles.title}>{isRegister ? t('Hisob yarating') : t('Hisobingizga kiring')}</Text>
       <Text style={authStyles.subtitle}>
-        {isRegister ? 'Sog‘lig‘ingizga e\'tibor berishni bugundan boshlang.' : 'Davolanish jadvalingizni davom ettiring.'}
+        {isRegister ? t('Sog‘lig‘ingizga e’tibor berishni bugundan boshlang.') : t('Davolanish jadvalingizni davom ettiring.')}
       </Text>
       <Segments
         items={['Kirish', 'Ro‘yxatdan o‘tish']}
         value={isRegister ? 'Ro‘yxatdan o‘tish' : 'Kirish'}
-        onChange={val => toggleTab(val === 'Ro‘yxatdan o‘tish')}
+        onChange={val => { if (!submitting) toggleTab(val === 'Ro‘yxatdan o‘tish'); }}
         style={{ marginTop: 20 }}
       />
       <View style={authStyles.form}>
         {isRegister && <AuthField
-          label='Ism va familiya'
-          placeholder='Ismingizni kiriting'
+          label={t('Ism va familiya')}
+          placeholder={t('Ismingizni kiriting')}
           value={name}
           onChangeText={setName}
           autoComplete='name' />}
         <AuthField
-          label='Email yoki telefon'
-          placeholder='Email yoki +998 telefon raqami'
+          label={t('Telefon raqami')}
+          prefix={UZ_PHONE_PREFIX}
+          placeholder={UZ_PHONE_PLACEHOLDER}
           value={contact}
-          onChangeText={setContact}
+          onChangeText={text => setContact(formatUzPhone(text))}
           autoCapitalize='none'
-          autoComplete='email' />
-        <AuthPasswordField label='Parol' placeholder='Parolingizni kiriting' value={password} onChangeText={setPassword} show={showPassword} onToggle={() => setShowPassword(value => !value)} />
-        {isRegister && <AuthPasswordField label='Parolni tasdiqlang' value={confirm} onChangeText={setConfirm} show={showPassword} onToggle={() => setShowPassword(value => !value)} />}
+          keyboardType='phone-pad'
+          textContentType='telephoneNumber'
+          autoComplete='tel' />
+        <AuthPasswordField label={t('Parol')} placeholder={t('Parolingizni kiriting')} value={password} onChangeText={setPassword} show={showPassword} onToggle={() => setShowPassword(value => !value)} />
+        {isRegister && <AuthPasswordField label={t('Parolni tasdiqlang')} placeholder={t('Parolni qayta kiriting')} value={confirm} onChangeText={setConfirm} show={showPassword} onToggle={() => setShowPassword(value => !value)} />}
+        {isRegister && <ConsentCheckboxes value={consents} onChange={setConsents} disabled={submitting} />}
+        {expired === '1' && !error && <Text accessibilityRole='alert' style={ui.error}>{t('Sessiya muddati tugadi. Iltimos, qayta kiring.')}</Text>}
         {!!error && <Text accessibilityRole='alert' style={ui.error}>{error}</Text>}
+        {slow && <Text accessibilityLiveRegion='polite' style={authStyles.subtitle}>{t('Server ishga tushmoqda. Bu bir daqiqagacha vaqt olishi mumkin, kutib turing.')}</Text>}
         {!isRegister && <Pressable
           onPress={() => router.push('/forgot-password')}
           accessibilityRole='button'
           style={authStyles.forgotButton}>
-          <Text style={authStyles.forgot}>Parolni unutdingizmi?</Text>
+          <Text style={authStyles.forgot}>{t('Parolni unutdingizmi?')}</Text>
         </Pressable>}
         <View style={{
           backgroundColor: '#EAF0F8',
           padding: 1,
           borderRadius: 12,
         }}>
-          <Pressable accessibilityRole='button' onPress={submit} style={authStyles.primaryButton}>
-            <Text style={authStyles.primaryButtonText}>{isRegister ? 'Ro‘yxatdan o‘tish' : 'Kirish'}</Text>
+          <Pressable accessibilityRole='button' disabled={submitting} onPress={() => { void submit(); }} style={[authStyles.primaryButton, submitting && { opacity: 0.55 }]}>
+            <Text style={authStyles.primaryButtonText}>{submitting ? t('Kutilmoqda…') : isRegister ? t('Ro‘yxatdan o‘tish') : t('Kirish')}</Text>
           </Pressable>
         </View>
-        {isRegister && <Text style={authStyles.terms}>Ro‘yxatdan o‘tish orqali foydalanish shartlariga rozilik bildirasiz.</Text>}
       </View>
       {!isRegister && <>
         <View style={authStyles.divider}>
           <View style={authStyles.dividerLine} />
-          <Text style={authStyles.or}>yoki</Text>
+          <Text style={authStyles.or}>{t('yoki')}</Text>
           <View style={authStyles.dividerLine} />
         </View>
         <View style={authStyles.socials}>
           {(['Google', 'Apple'] as const).map(provider => <View key={provider} style={authStyles.socialWrap}>
             <Pressable
               accessibilityRole='button'
-              onPress={() => setNotice(provider + ' orqali kirish hozircha mavjud emas. Namuna rejimida davom etishingiz mumkin.')}
-              style={authStyles.socialButton}>
+              // Google va Apple orqali kirish serverda hali yo'q — tayyor bo'lguncha o'chirib qo'yilgan.
+              disabled
+              accessibilityState={{ disabled: true }}
+              accessibilityHint={t('Tez orada')}
+              style={[authStyles.socialButton, { opacity: 0.45 }]}>
               {provider === 'Google' ? <Image accessibilityLabel='Google' source={require('../../assets/images/google-logo.svg')} style={authStyles.socialIcon} contentFit='contain' /> : <FontAwesome name='apple' color='#101828' size={19} />}
               <Text style={authStyles.socialText}>{provider}</Text>
             </Pressable>
           </View>)}
         </View>
-        {!!notice && <Text accessibilityRole='alert' style={authStyles.notice}>{notice}</Text>}
       </>}
       <Pressable
         accessibilityRole='button'
-        onPress={() => router.replace({
+        onPress={() => {
+          enterDemo();
+          router.replace({
           pathname: '/',
           params: {
             fromAuth: 'demo',
           },
-        })}
+          });
+        }}
         style={authStyles.demoButton}>
-        <Text style={authStyles.demoButtonText}>Namuna rejimida ko‘rish</Text>
+        <Text style={authStyles.demoButtonText}>{t('Namuna rejimida ko‘rish')}</Text>
       </Pressable>
-      {!register && <Text style={authStyles.legal}>Davom etish orqali Foydalanish shartlari va{`\n`}Maxfiylik siyosatiga rozilik bildirasiz.</Text>}
+      <View style={authStyles.legalLinks}>
+        <Pressable accessibilityRole='link' hitSlop={6} onPress={() => { void openLegal('terms'); }}>
+          <Text style={authStyles.legal}>{t('Foydalanish shartlari')}</Text>
+        </Pressable>
+        <Text style={authStyles.legal}>·</Text>
+        <Pressable accessibilityRole='link' hitSlop={6} onPress={() => { void openLegal('privacy'); }}>
+          <Text style={authStyles.legal}>{t('Maxfiylik siyosati')}</Text>
+        </Pressable>
+        <Text style={authStyles.legal}>·</Text>
+        <Pressable accessibilityRole='link' hitSlop={6} onPress={() => router.push('/legal')}>
+          <Text style={authStyles.legal}>{t('Huquqiy ma’lumotlar')}</Text>
+        </Pressable>
+      </View>
     </Screen>
   );
 }
@@ -164,17 +200,27 @@ export function AuthScreen(
 function AuthField(
   props: React.ComponentProps<typeof TextInput> & {
     label: string;
+    prefix?: string;
   },
 ) {
-  const { label, ...inputProps } = props;
+  const { label, prefix, ...inputProps } = props;
 
   return (
     <View style={authStyles.field}>
       <Text style={authStyles.fieldLabel}>{label}</Text>
-      <TextInput
+      {prefix ? <View style={authStyles.inputWrap}>
+        <Text style={authStyles.prefix}>{prefix}</Text>
+        <View style={authStyles.prefixDivider} />
+        <TextInput
+          accessibilityLabel={label}
+          {...inputProps}
+          placeholderTextColor='#9AA7B9'
+          style={authStyles.inputInline} />
+      </View> : <TextInput
+        accessibilityLabel={label}
         {...inputProps}
         placeholderTextColor='#9AA7B9'
-        style={authStyles.input} />
+        style={authStyles.input} />}
     </View>
   );
 }
@@ -196,11 +242,12 @@ function AuthPasswordField(
       <Text style={authStyles.fieldLabel}>{label}</Text>
       <View style={authStyles.inputWrap}>
         <TextInput
+          accessibilityLabel={label}
           {...inputProps}
           placeholderTextColor='#9AA7B9'
           secureTextEntry={!show}
           style={authStyles.inputInline} />
-        <Pressable accessibilityRole='button' accessibilityLabel={show ? 'Parolni yashirish' : 'Parolni ko‘rsatish'} onPress={onToggle} style={authStyles.eye}>
+        <Pressable accessibilityRole='button' accessibilityLabel={show ? t('Parolni yashirish') : t('Parolni ko‘rsatish')} onPress={onToggle} style={authStyles.eye}>
           <Icon name={show ? 'eye-off-outline' : 'eye-outline'} color='#71829D' size={15} />
         </Pressable>
       </View>
@@ -263,6 +310,17 @@ const authStyles = {
     fontSize: 15,
     minHeight: 44,
     paddingVertical: 10,
+  },
+  prefix: {
+    color: '#263B5D',
+    fontSize: 15,
+    fontWeight: '600' as const,
+  },
+  prefixDivider: {
+    backgroundColor: '#DCE6F2',
+    height: 22,
+    marginHorizontal: 10,
+    width: 1,
   },
   eye: {
     paddingHorizontal: 12,
@@ -332,24 +390,18 @@ const authStyles = {
     height: 20,
     width: 20,
   },
-  terms: {
-    color: '#9AA6B4',
-    fontSize: 13,
-    lineHeight: 19,
-    textAlign: 'center' as const,
-    marginTop: 10,
-  },
-  notice: {
-    color: '#8190A7',
-    fontSize: 12,
-    marginTop: 8,
-    textAlign: 'center' as const,
+  legalLinks: {
+    flexDirection: 'row' as const,
+    flexWrap: 'wrap' as const,
+    justifyContent: 'center' as const,
+    columnGap: 8,
+    marginTop: 14,
   },
   legal: {
-    color: '#9AA7B9',
+    color: '#71829D',
     fontSize: 12,
     lineHeight: 18,
-    marginTop: 14,
+    textDecorationLine: 'underline' as const,
     textAlign: 'center' as const,
   },
   demoButton: {

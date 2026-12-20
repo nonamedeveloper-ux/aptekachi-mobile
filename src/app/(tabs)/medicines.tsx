@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 import { useState } from 'react';
 import { useRouter } from 'expo-router';
 import { Button, DemoNote, Empty, Heading, Screen, Search, Segments, Section } from '@/components/design-system';
@@ -20,14 +21,14 @@ export default function Medicines() {
 
   return (
     <Screen>
-      <Heading title='Dorilarim' subtitle='Dori jadvalingiz bir joyda' />
+      <Heading title={t('Dorilarim')} subtitle={t('Dori jadvalingiz bir joyda')} />
       <Search value={query} onChangeText={setQuery} />
-      <Section title='Kategoriyalar' />
+      <Section title={t('Kategoriyalar')} />
       <Segments items={['Barchasi', 'Og‘riq', 'Antibiotik', 'Vitamin']} value={category} onChange={setCategory} />
-      <Section title='Dorilar ro‘yxati' action='Qabul tarixi' onPress={() => router.push('/history')} />
+      <Section title={t('Dorilar ro‘yxati')} action={t('Qabul tarixi')} onPress={() => router.push('/history')} />
       {items.map(m => <MedicineCard key={m.id} medicine={m} action />)}
-      {!items.length && <Empty title='Dori topilmadi' subtitle='Filtrni o‘zgartiring yoki yangi dori qo‘shing.' />}
-      <Button title='Dori qo‘shish' icon='plus' onPress={() => router.push('/add-medicine')} />
+      {!items.length && <Empty title={t('Dori topilmadi')} subtitle={t('Filtrni o‘zgartiring yoki yangi dori qo‘shing.')} />}
+      <Button title={t('Dori qo‘shish')} icon='plus' onPress={() => router.push('/add-medicine')} />
       <DemoNote />
     </Screen>
   );

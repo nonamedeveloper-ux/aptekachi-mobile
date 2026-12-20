@@ -1,7 +1,9 @@
+import { t } from '@/i18n';
 import { useState } from 'react';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Text, View } from 'react-native';
-import { Button, Card, Field, Heading, Screen, Segments, ui } from '@/components/design-system';
+import { Button, Card, Field, Heading, Screen, ui } from '@/components/design-system';
+import { BmiCard, GenderPicker, NumberWheel, WeightWheel } from '@/components/metric-input';
 import { useAppState } from '@/state/app-state';
 import { palette as c } from '@/constants/design';
 import { validProfileMetrics } from '@/features/validation';
@@ -18,7 +20,13 @@ export default function Setup() {
     setProfile,
   } = useAppState();
 
-  const [draft, setDraft] = useState(profile);
+  // Barabanlar doim biror qiymatni ko'rsatadi, shuning uchun bo'sh maydonlar ko'rinayotgan qiymat bilan to'ldiriladi.
+  const [draft, setDraft] = useState(() => ({
+    ...profile,
+    age: profile.age || '25',
+    weight: profile.weight || '70',
+    height: profile.height || '170',
+  }));
   const [error, setError] = useState('');
 
   const update = (key: keyof typeof draft) => (value: string) => setDraft(p => ({
@@ -28,7 +36,7 @@ export default function Setup() {
 
   const save = () => {
     if (!validProfileMetrics(draft.age, draft.weight, draft.height) || !draft.gender || (edit && !draft.name.trim())) {
-      setError('Yosh, vazn, bo‘y va jinsni to‘g‘ri kiriting.');
+      setError(t('Yosh, vazn, bo‘y va jinsni to‘g‘ri kiriting.'));
       return;
     }
 
@@ -38,7 +46,7 @@ export default function Setup() {
 
   return (
     <Screen>
-      <Heading title='Profil ma’lumotlari' subtitle='Asosiy ma’lumotlaringizni to‘ldiring' back />
+      <Heading title={t('Profil ma’lumotlari')} subtitle={t('Asosiy ma’lumotlaringizni to‘ldiring')} back />
       <View
         style={{
           height: 6,
@@ -54,34 +62,19 @@ export default function Setup() {
           }} />
       </View>
       <Card>
-        {!!edit && <Field label='Ism va familiya' value={draft.name} onChangeText={update('name')} />}
-        <Field
-          label='Yoshingiz'
-          placeholder='25'
-          suffix='yosh'
-          keyboardType='numeric'
-          value={draft.age}
-          onChangeText={update('age')} />
-        <Field
-          label='Vazningiz'
-          placeholder='75'
-          suffix='kg'
-          keyboardType='decimal-pad'
-          value={draft.weight}
-          onChangeText={update('weight')} />
-        <Field
-          label='Bo‘yingiz'
-          placeholder='180'
-          suffix='sm'
-          keyboardType='numeric'
-          value={draft.height}
-          onChangeText={update('height')} />
-        <Text style={ui.label}>Jinsingiz</Text>
-        <Segments items={['Erkak', 'Ayol']} value={draft.gender} onChange={update('gender')} />
+        {!!edit && <Field label={t('Ism va familiya')} value={draft.name} onChangeText={update('name')} />}
+        <Text style={ui.label}>{t('Jinsingiz')}</Text>
+        <GenderPicker value={draft.gender} onChange={update('gender')} />
+        <WeightWheel value={draft.weight} onChange={update('weight')} />
+        <View style={{ flexDirection: 'row', gap: 10 }}>
+          <NumberWheel title={t('Yoshingiz')} unit='yosh' min={1} max={120} value={draft.age} onChange={update('age')} />
+          <NumberWheel title={t('Bo‘yingiz')} unit='sm' min={40} max={250} value={draft.height} onChange={update('height')} />
+        </View>
+        <BmiCard weight={draft.weight} height={draft.height} />
       </Card>
       {!!error && <Text accessibilityRole='alert' style={ui.error}>{error}</Text>}
-      <Button title={edit ? 'Saqlash' : 'Davom etish'} onPress={save} />
-      {!edit && <Button secondary title='Hozircha o‘tkazib yuborish' onPress={() => router.replace('/home')} />}
+      <Button title={edit ? t('Saqlash') : t('Davom etish')} onPress={save} />
+      {!edit && <Button secondary title={t('Hozircha o‘tkazib yuborish')} onPress={() => router.replace('/home')} />}
     </Screen>
   );
 }

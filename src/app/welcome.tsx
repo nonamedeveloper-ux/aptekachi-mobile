@@ -1,40 +1,17 @@
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { LanguageFlag } from '@/components/language-flag';
+import { LANGUAGES, t } from '@/i18n';
+import { useLanguage } from '@/i18n/use-language';
 import { artwork, palette } from '@/constants/design';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
-import { useEffect, useRef } from 'react';
-import { ActivityIndicator, Animated, Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function Welcome() {
   const router = useRouter();
-  const dotAnimations = useRef([
-    new Animated.Value(0),
-    new Animated.Value(0),
-    new Animated.Value(0),
-  ]).current;
-
-  useEffect(() => {
-    const animations = dotAnimations.map((value, index) => Animated.loop(
-      Animated.sequence([
-        Animated.delay(index * 150),
-        Animated.timing(value, {
-          toValue: 1,
-          duration: 320,
-          useNativeDriver: true,
-        }),
-        Animated.timing(value, {
-          toValue: 0,
-          duration: 320,
-          useNativeDriver: true,
-        }),
-        Animated.delay((2 - index) * 150),
-      ]),
-    ));
-
-    animations.forEach(animation => animation.start());
-
-    return () => animations.forEach(animation => animation.stop());
-  }, [dotAnimations]);
+  const language = useLanguage();
+  const languageLabel = LANGUAGES.find(item => item.id === language)?.label ?? '';
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'left', 'right', 'bottom']}>
@@ -44,45 +21,45 @@ export default function Welcome() {
         style={styles.gradient}
         contentFit='fill' />
 
-      <Pressable
-        accessibilityLabel='Aptekachi welcome sahifasi. Davom etish uchun bosing.'
-        accessibilityRole='button'
-        onPress={() => router.replace('/welcome_2')}
-        style={styles.content}>
+      <View style={styles.content}>
+        <View style={styles.topBar}>
+          <Pressable
+            accessibilityRole='button'
+            accessibilityLabel={t('Ilova tili')}
+            accessibilityHint={languageLabel}
+            onPress={() => router.push({ pathname: '/language', params: { next: 'back' } })}
+            style={({ pressed }) => [styles.languageChip, pressed && styles.pressed]}>
+            <LanguageFlag language={language} width={26} />
+            <Text style={styles.languageChipText}>{languageLabel}</Text>
+            <MaterialCommunityIcons name='chevron-down' size={18} color='#5B6E89' />
+          </Pressable>
+        </View>
         <View style={styles.hero}>
           <Image
-            accessibilityLabel='Aptekachi logotipi'
+            accessibilityLabel={t('Aptekachi logotipi')}
             source={artwork.logo}
             style={styles.logo}
             contentFit='contain' />
-          <Text style={styles.title}>Aptekachi</Text>
+          <Text style={styles.title}>{t('Aptekachi')}</Text>
           <Text style={styles.subtitle}>
-            Dorilaringiz tartibda.{`\n`}Ko‘nglingiz xotirjam.
+            {t('Dorilaringiz tartibda.')}{`\n`}{t('Ko‘nglingiz xotirjam.')}
           </Text>
         </View>
 
         <View style={styles.footer}>
-          <View style={styles.indicators} accessibilityLabel='1-bosqich'>
-            {dotAnimations.map((animation, index) => <Animated.View
-              key={index}
-              style={[styles.dot, index === 0 && styles.activeDot, index === 2 && styles.lastDot, {
-                transform: [{
-                  translateY: animation.interpolate({
-                    inputRange: [0, 1],
-                    outputRange: [0, -6],
-                  }),
-                }],
-              }]} />)}
+          <View style={styles.indicators} accessibilityLabel={t('{1}-bosqich, jami {2} bosqich', 1, 2)}>
+            <View style={[styles.dot, styles.activeDot]} />
+            <View style={[styles.dot, styles.lastDot]} />
           </View>
-          <View style={styles.loadingRow} accessibilityLabel='Tayyorlanmoqda'>
-            <Text style={styles.loading}>Tayyorlanmoqda...</Text>
-            <ActivityIndicator
-              accessibilityLabel='Yuklanmoqda'
-              color={palette.primary}
-              size='small' />
-          </View>
+          <Pressable
+            accessibilityRole='button'
+            accessibilityLabel={t('Davom etish')}
+            onPress={() => router.replace('/welcome_2')}
+            style={({ pressed }) => [styles.startButton, pressed && styles.pressed]}>
+            <Text style={styles.startButtonText}>{t('Davom etish →')}</Text>
+          </Pressable>
         </View>
-      </Pressable>
+      </View>
     </SafeAreaView>
   );
 }
@@ -106,6 +83,33 @@ const styles = StyleSheet.create({
     width: '100%',
     height: 240,
     opacity: 0.72,
+  },
+  topBar: {
+    width: '100%',
+    alignItems: 'flex-end',
+    marginTop: 8,
+  },
+  languageChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    minHeight: 44,
+    paddingLeft: 8,
+    paddingRight: 10,
+    borderRadius: 22,
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: '#DAE5F3',
+    shadowColor: '#1D3B66',
+    shadowOpacity: 0.06,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 2,
+  },
+  languageChipText: {
+    color: '#203452',
+    fontSize: 14,
+    fontWeight: '700',
   },
   hero: {
     alignItems: 'center',
@@ -136,6 +140,7 @@ const styles = StyleSheet.create({
   },
   footer: {
     alignItems: 'center',
+    width: '100%',
     paddingBottom: 48,
   },
   indicators: {
@@ -156,14 +161,20 @@ const styles = StyleSheet.create({
   lastDot: {
     backgroundColor: '#D6E3F3',
   },
-  loading: {
-    color: '#71829D',
-    fontSize: 23,
-    lineHeight: 30,
-  },
-  loadingRow: {
+  startButton: {
     alignItems: 'center',
-    flexDirection: 'row',
-    gap: 9,
+    backgroundColor: palette.primary,
+    borderRadius: 15,
+    justifyContent: 'center',
+    minHeight: 55,
+    width: '100%',
+  },
+  pressed: {
+    opacity: 0.8,
+  },
+  startButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '700',
   },
 });

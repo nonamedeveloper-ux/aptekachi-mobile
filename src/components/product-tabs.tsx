@@ -1,9 +1,10 @@
-﻿import { useAppState } from '@/state/app-state';
+import { t } from '@/i18n';
 import { useRouter } from 'expo-router';
 import { TabList, Tabs, TabSlot, TabTrigger, type TabTriggerSlotProps } from 'expo-router/ui';
-import { Bell, Bot, Home, User, type LucideIcon } from 'lucide-react-native';
+import { Bot, Calendar, Home, MapPin, User, type LucideIcon } from 'lucide-react-native';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { features } from '@/constants/features';
 import { BAR_HEIGHT, CurvedBottomBar, NAVIGATION_BLUE } from './curved-bottom-bar';
 
 function TabButton({ label, icon: Icon, badge = false, isFocused, ...props }: TabTriggerSlotProps & {
@@ -13,7 +14,7 @@ function TabButton({ label, icon: Icon, badge = false, isFocused, ...props }: Ta
 }) {
   return (
     <Pressable {...props} accessibilityRole='tab'
-      accessibilityLabel={badge ? label + ', o‘qilmagan xabarlar bor' : label}
+      accessibilityLabel={badge ? label + t(', o‘qilmagan xabarlar bor') : label}
       accessibilityState={{ selected: isFocused }}
       style={({ pressed }) => [styles.tab, pressed && styles.pressed]}>
       <View style={styles.symbol}>
@@ -28,8 +29,6 @@ function TabButton({ label, icon: Icon, badge = false, isFocused, ...props }: Ta
 export default function ProductTabs() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
-  const { medicines, readNotices } = useAppState();
-  const hasUnread = medicines.some(medicine => !readNotices.includes(medicine.id));
   const bottomInset = Math.max(insets.bottom, 12);
   return (
     <Tabs>
@@ -38,19 +37,31 @@ export default function ProductTabs() {
       </View>
       <TabList style={{ display: 'none' }}>
         <TabTrigger name='home' href='/home' />
-        <TabTrigger name='chat' href='/chat' />
+        {features.aiChat && <TabTrigger name='chat' href='/chat' />}
         <TabTrigger name='profile' href='/profile' />
         <TabTrigger name='notifications' href='/notifications' />
         <TabTrigger name='medicines' href='/medicines' />
         <TabTrigger name='calendar' href='/calendar' />
       </TabList>
-      <CurvedBottomBar bottomInset={bottomInset} onAdd={() => router.push('/add-medicine')}>
-        <TabTrigger name='home' asChild><TabButton label='Bosh sahifa' icon={Home} /></TabTrigger>
-        <TabTrigger name='chat' asChild><TabButton label='Ai chat' icon={Bot} /></TabTrigger>
-        <View style={{ width: 88 }} />
-        <TabTrigger name='profile' asChild><TabButton label='Profil' icon={User} /></TabTrigger>
-        <TabTrigger name='notifications' asChild><TabButton label='Bildirishnomalar' icon={Bell} badge={hasUnread} /></TabTrigger>
-      </CurvedBottomBar>
+      <CurvedBottomBar
+        bottomInset={bottomInset}
+        onAdd={() => router.push('/add-medicine')}
+        // AI chat yashirin bo'lsa uning joyi dorixonalarga beriladi — panelda ishlayotgan funksiyalar turadi.
+        left={<>
+          <TabTrigger name='home' asChild><TabButton label={t('Bosh sahifa')} icon={Home} /></TabTrigger>
+          {features.aiChat
+            ? <TabTrigger name='chat' asChild><TabButton label={t('AI yordamchi')} icon={Bot} /></TabTrigger>
+            : <Pressable accessibilityRole='button' accessibilityLabel={t('Dorixonalar')}
+                onPress={() => router.push('/pharmacies')}
+                style={({ pressed }) => [styles.tab, pressed && styles.pressed]}>
+                <View style={styles.symbol}><MapPin size={25} strokeWidth={1.8} color='#7D8187' /></View>
+                <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={styles.label}>{t('Dorixonalar')}</Text>
+              </Pressable>}
+        </>}
+        right={<>
+          <TabTrigger name='calendar' asChild><TabButton label={t('Kalendar')} icon={Calendar} /></TabTrigger>
+          <TabTrigger name='profile' asChild><TabButton label={t('Profil')} icon={User} /></TabTrigger>
+        </>} />
     </Tabs>
   );
 }

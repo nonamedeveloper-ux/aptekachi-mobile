@@ -7,7 +7,7 @@ PNG images were extracted directly from PDF raster objects. They are source artw
 | Files | Extraction indices |
 | --- | --- |
 | logo, wave, welcome-person, welcome-check | 0, 1, 2, 3 |
-| avatar, scan-background, scan-hero | 20, 21, 22 |
+| avatar, scan-background, scan | 20, 21, 22 |
 | pill-red, pill-green, pill-blue, pill-yellow | 28, 30, 49, 51 |
 | qr-sample, prescription-sample, medicine-hero | 34, 35, 38 |
 | pharmacy-map | 59 |

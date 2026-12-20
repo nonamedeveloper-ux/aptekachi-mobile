@@ -13,26 +13,18 @@ export const palette = {
   blueLight: '#E1EDFF',
 };
 
+// Ilovada ishlatiladigan rasmlar. Kichraytirilgan nusxalar assets/images/app/ da (displey o'lchamining ~3 barobari);
+// asl dizayn fayllari assets/images/design/ da o'zgarmasdan saqlanadi (scripts/check-assets.mjs).
+// Bu yerga faqat haqiqatan ishlatiladigan rasmni qo'shing: har bir require ilova hajmiga qo'shiladi.
 export const artwork = {
-  logo: require('../../assets/images/logo.png'),
-  person: require('../../assets/images/design/welcome-person.png'),
-  check: require('../../assets/images/design/welcome-check.png'),
-  avatar: require('../../assets/images/design/avatar.png'),
-  scan: require('../../assets/images/design/scan.png'), 
-  scanBackground: require('../../assets/images/design/scan-background.png'),
-  medicine: require('../../assets/images/design/medicine-hero.png'),
-  green: require('../../assets/images/design/pill-green.png'),
-  blue: require('../../assets/images/design/pill-blue.png'),
-  red: require('../../assets/images/design/pill-red.png'),
-  yellow: require('../../assets/images/design/pill-yellow.png'),
-  qr: require('../../assets/images/design/qr-sample.png'),
-  prescription: require('../../assets/images/design/prescription-sample.png'),
-  map: require('../../assets/images/design/pharmacy-map.png'),
-  self: require('../../assets/images/design/family-self.png'),
-  mother: require('../../assets/images/design/family-mother.png'),
-  son: require('../../assets/images/design/family-son.png'),
-  noticeBlue: require('../../assets/images/design/notice-blue.png'),
-  noticeGreen: require('../../assets/images/design/notice-green.png'),
-  noticeYellow: require('../../assets/images/design/notice-yellow.png'),
-  noticeRed: require('../../assets/images/design/notice-red.png'),
+  logo: require('../../assets/images/app/logo.png'),
+  avatar: require('../../assets/images/app/avatar.png'),
+  medicine: require('../../assets/images/app/medicine-hero.png'),
+  green: require('../../assets/images/app/pill-green.png'),
+  blue: require('../../assets/images/app/pill-blue.png'),
+  red: require('../../assets/images/app/pill-red.png'),
+  yellow: require('../../assets/images/app/pill-yellow.png'),
+  self: require('../../assets/images/app/family-self.png'),
+  mother: require('../../assets/images/app/family-mother.png'),
+  son: require('../../assets/images/app/family-son.png'),
 };

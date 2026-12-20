@@ -1,18 +1,27 @@
+import { t } from '@/i18n';
 import { Image } from 'expo-image';
-import { useRouter } from 'expo-router';
+import { Redirect, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { Button, Card, DemoNote, Empty, Field, Heading, Row, Screen, Section, ui } from '@/components/design-system';
+import { features } from '@/constants/features';
 import { useAppState } from '@/state/app-state';
 import { artwork, palette as c } from '@/constants/design';
 
 export default function Family() {
+  // Oila a'zolari funksiyasi haqiqiy rejimda ulanmagan — ekran yashirilgan.
+  if (!features.family) return <Redirect href='/home' />;
+  return <FamilyScreen />;
+}
+
+function FamilyScreen() {
   const router = useRouter();
 
   const {
     members,
     setMembers,
     medicines,
+    mode,
   } = useAppState();
 
   const [selected, setSelected] = useState('self');
@@ -41,9 +50,12 @@ export default function Family() {
     setAdding(false);
   };
 
+  // Ota-ona nazorati hali to'liq ishlanmagan: faqat namuna rejimida ko'rsatiladi.
+  if (mode !== 'demo') return <Redirect href='/profile' />;
+
   return (
     <Screen>
-      <Heading title='Oila a’zolari' subtitle='Oilangiz profillarini bir joyda ko‘ring' back />
+      <Heading title={t('Oila a’zolari')} subtitle={t('Oilangiz profillarini bir joyda ko‘ring')} back />
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -73,36 +85,36 @@ export default function Family() {
               borderWidth: 2,
               borderColor: selected === m.id ? c.primary : 'transparent',
             }} />
-          <Text style={ui.label}>{m.name}</Text>
-          <Text style={ui.muted}>{m.relation}</Text>
+          <Text style={ui.label}>{m.id === 'self' ? t(m.name) : m.name}</Text>
+          <Text style={ui.muted}>{t(m.relation)}</Text>
         </Pressable>)}
       </ScrollView>
       <Button
         secondary
-        title={adding ? 'Bekor qilish' : 'Oila a’zosini qo‘shish'}
+        title={adding ? t('Bekor qilish') : t('Oila a’zosini qo‘shish')}
         icon='account-plus-outline'
         onPress={() => setAdding(!adding)} />
       {adding && <Card>
-        <Field label='Ism' value={name} onChangeText={setName} />
-        <Field label='Qarindoshlik' placeholder='Masalan: ona' value={relation} onChangeText={setRelation} />
-        <Button title='Qo‘shish' disabled={!name.trim() || !relation.trim()} onPress={add} />
+        <Field label={t('Ism')} value={name} onChangeText={setName} />
+        <Field label={t('Qarindoshlik')} placeholder={t('Masalan: ona')} value={relation} onChangeText={setRelation} />
+        <Button title={t('Qo‘shish')} disabled={!name.trim() || !relation.trim()} onPress={add} />
       </Card>}
-      <Section title={(member?.name || 'Profil') + ' — ko‘rsatkichlar'} />
+      <Section title={`${member ? (member.id === 'self' ? t(member.name) : member.name) : t('Profil')} ${t('— ko‘rsatkichlar')}`} />
       <Card
         style={{
           flexDirection: 'row',
           justifyContent: 'space-around',
         }}>
         {[{
-          title: 'Dori soni',
+          title: t('Dori soni'),
           value: current.length,
           color: c.ink,
         }, {
-          title: 'Qabul foizi',
+          title: t('Qabul foizi'),
           value: current.length ? Math.round(taken / current.length * 100) + '%' : '—',
           color: c.success,
         }, {
-          title: 'O‘tkazilgan',
+          title: t('O‘tkazilgan'),
           value: current.filter(m => m.status === 'missed').length,
           color: c.danger,
         }].map(stat => <View
@@ -118,11 +130,11 @@ export default function Family() {
             }]}>{stat.value}</Text>
         </View>)}
       </Card>
-      <Section title='Bugungi dorilar' />
+      <Section title={t('Bugungi dorilar')} />
       {current.length ? current.map(m => <Row
         key={m.id}
         title={m.name}
-        subtitle={m.time}
+        subtitle={m.schedule.times.join(', ')}
         image={artwork[m.color]}
         onPress={() => router.push({
           pathname: '/medicine/[id]',
@@ -130,8 +142,8 @@ export default function Family() {
           params: {
             id: m.id,
           },
-        })} />) : <Empty title='Dori jadvali hali yo‘q' subtitle='Ushbu oila a’zosi uchun jadval kiritilmagan.' />}
-      {selected === 'self' && <Button secondary title='Batafsil tahlil' onPress={() => router.push('/health')} />}
+        })} />) : <Empty title={t('Dori jadvali hali yo‘q')} subtitle={t('Ushbu oila a’zosi uchun jadval kiritilmagan.')} />}
+      {selected === 'self' && <Button secondary title={t('Batafsil tahlil')} onPress={() => router.push('/health')} />}
       <DemoNote />
     </Screen>
   );

@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 import { artwork, palette } from '@/constants/design';
 import { Image } from 'expo-image';
 
@@ -21,7 +22,7 @@ export default function WelcomeTwo() {
                 }]}>
                     <Image
                         source={artwork.logo}
-                        accessibilityLabel='Aptekachi logotipi'
+                        accessibilityLabel={t('Aptekachi logotipi')}
                         contentFit='contain'
                         style={[styles.logo, {
                             height: 80 * scale,
@@ -40,8 +41,8 @@ export default function WelcomeTwo() {
                             width: 250 * scale,
                         }]}>
                             <Image
-                                accessibilityLabel='Telefon ishlatayotgan ayol'
-                                source={require('../../assets/images/welcome_page_woman.png')}
+                                accessibilityLabel={t('Telefon ishlatayotgan ayol')}
+                                source={require('../../assets/images/app/welcome-woman.png')}
                                 style={[styles.woman, {
                                     height: 300 * scale,
                                     width: 300 * scale,
@@ -66,34 +67,34 @@ export default function WelcomeTwo() {
                         }]}>
                             <Text style={styles.check}>✓</Text>
                         </View>
-                        <Text style={styles.cardLabel}>KUNLIK ESLATMA</Text>
-                        <Text style={styles.cardText}>Doringizni qabul qilish vaqti</Text>
-                        <Text style={styles.cardTime}>08:00 · Nonushtadan keyin</Text>
+                        <Text style={styles.cardLabel}>{t('KUNLIK ESLATMA')}</Text>
+                        <Text style={styles.cardText}>{t('Doringizni qabul qilish vaqti')}</Text>
+                        <Text style={styles.cardTime}>{t('08:00 · Nonushtadan keyin')}</Text>
                     </View>
                 </View>
 
                 <View style={[styles.copy, { marginTop: 28 * scale }]}>
-                    <Text style={styles.welcome}>Xush kelibsiz!</Text>
-                    <Text style={styles.heading}>Sog‘lig‘ingiz uchun{`\n`}har kuni yoningizda</Text>
+                    <Text style={styles.welcome}>{t('Xush kelibsiz!')}</Text>
+                    <Text style={styles.heading}>{t('Sog‘lig‘ingiz uchun')}{`\n`}{t('har kuni yoningizda')}</Text>
                     <Text style={styles.description}>
-                        Retseptni skanerlash, dorilar jadvalini tuzish{`\n`}va qabul vaqtini esdan chiqarmang.
+                        {t('Retseptni skanerlash, dorilar jadvalini tuzish')}{`\n`}{t('va qabul vaqtini esdan chiqarmang.')}
                     </Text>
                 </View>
 
                 <View style={styles.actions}>
                     <Pressable
                         accessibilityRole='button'
-                        accessibilityLabel='Boshlash'
-                        onPress={() => router.replace('/login')}
+                        accessibilityLabel={t('Boshlash')}
+                        onPress={() => router.replace('/register')}
                         style={({ pressed }) => [styles.startButton, pressed && styles.pressed]}>
-                        <Text style={styles.startButtonText}>Boshlash →</Text>
+                        <Text style={styles.startButtonText}>{t('Boshlash →')}</Text>
                     </Pressable>
                     <Pressable
                         accessibilityRole='button'
-                        accessibilityLabel='Kirish'
+                        accessibilityLabel={t('Kirish')}
                         onPress={() => router.replace('/login')}
                         hitSlop={10}>
-                        <Text style={styles.login}>Hisobingiz bormi? <Text style={styles.loginStrong}>Kirish</Text></Text>
+                        <Text style={styles.login}>{t('Hisobingiz bormi?')}{' '}<Text style={styles.loginStrong}>{t('Kirish')}</Text></Text>
                     </Pressable>
                 </View>
             </ScrollView>
@@ -175,14 +176,10 @@ const styles = StyleSheet.create({
         backgroundColor: '#fff',
         borderRadius: 20,
         bottom: -1,
-        elevation: 4,
         left: 0,
         paddingHorizontal: 17,
         paddingVertical: 13,
         position: 'relative',
-        shadowColor: '#8EA1BB',
-        shadowOpacity: 0.16,
-        shadowRadius: 10,
         width: 190,
         zIndex: 4,
     },

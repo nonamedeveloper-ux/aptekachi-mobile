@@ -32,9 +32,9 @@
       "sha256": "dfb7cd5cf810017486bf9e03b68c7ed3643abc153863905bbdc4b2a52fec5342"
     },
     {
-      "path": "assets/images/design/scan-hero.png",
+      "path": "assets/images/design/scan.png",
       "source": "PDF page 3, raster 22",
-      "sha256": "cb0a9a4a0122b0286bdd14b5b51586df633c9b28014908576936850325842c32"
+      "sha256": "04cb3478e6ede262fc7f5cd0355692dd4d89423b033041f4b6c6d24538ae9db2"
     },
     {
       "path": "assets/images/design/pill-red.png",
